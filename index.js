@@ -45,7 +45,12 @@ function isCanvasGetImageDataSupported() {
     if (!context) {
         return false;
     }
-    return context.getImageData(0, 0, 1, 1).width === canvas.width;
+    // Some block it by throwing, e.g. a SecurityError.
+    try {
+        return context.getImageData(0, 0, 1, 1).width === canvas.width;
+    } catch (e) {
+        return false;
+    }
 }
 
 /** @type {boolean | undefined} */
